@@ -29,6 +29,62 @@ code .
 
 If the `code` command is unavailable on macOS, open VS Code, run **Shell Command: Install 'code' command in PATH** from the Command Palette, or use **File > Open Folder**.
 
+## Run the application and frontend checks
+
+Install Node.js 20.9 or newer. From the repository root:
+
+```sh
+cd web
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000. Run the checks from `web/`:
+
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+Frontend work must follow the repository-root [DESIGN.md](DESIGN.md). The
+Impeccable and selected Vercel skills are project-local, so they are available
+after opening this repository in a supported coding agent. Major UI work must
+be visually inspected in a browser and receive an Impeccable critique before
+it is finalized.
+
+### MCP servers
+
+VS Code reads the shared workspace config in `.vscode/mcp.json`. On first use,
+create a 21st.dev API key at
+[21st.dev API keys](https://21st.dev/settings/api-keys) and enter it only in
+VS Code's secure password prompt. Never add keys to the configuration file,
+repository, or chat. This prompt-based setup is for VS Code's editor-managed
+MCP client; Copilot harness sessions do not forward servers that require
+`${input:...}` values.
+
+Chrome DevTools MCP requires Google Chrome and Node.js/npm. Its config uses
+`--slim` to expose only navigation, JavaScript evaluation, and screenshots.
+It also uses `--isolated`, which creates a temporary browser profile, and
+disables usage statistics, CrUX lookups, and update checks. Review and trust
+the server startup prompt in VS Code before using it. Do not use the isolated
+browser for accounts or data that you need persisted.
+
+React Bits and Motion Primitives components are added only when needed. For
+React Bits, choose a component's TypeScript flavor in its official Code tab and
+copy only that component's source; do not use its shadcn CLI installation
+path. For Motion Primitives, copy only the selected component source from its
+official docs. Both may list extra dependencies, so review and install only
+those required by the chosen component. The project's existing Motion and
+Tailwind dependencies cover their shared foundation.
+
+React Bits is MIT with a Commons Clause restriction: it can be included in an
+application, but its components cannot be sold, sublicensed, or redistributed
+on their own. Motion Primitives identifies its repository as MIT licensed.
+21st.dev component-code retrieval has a daily free quota; check account usage
+before repeated retrievals. Do not use hosted generation without a deliberate
+decision about its separate account access and credit use.
+
 ## Start every piece of work safely
 
 Do not work directly on `main`.
