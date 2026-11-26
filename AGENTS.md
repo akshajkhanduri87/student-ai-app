@@ -3,8 +3,9 @@
 ## Scope
 
 - This repository is for an AI-powered student productivity and automation platform.
-- Planned stack: Next.js App Router, React, strict TypeScript, Tailwind CSS, shadcn/ui, PostgreSQL/Neon, Clerk, AI APIs, and Vercel.
-- Until explicitly requested, do not initialize frameworks, install dependencies, build product features, configure external services, or deploy.
+- The initial web application uses Next.js App Router, React, strict TypeScript, Tailwind CSS, and ESLint.
+- Do not add product features, configure external services, or deploy until explicitly requested.
+- Do not install shadcn/ui unless the founders explicitly change that decision.
 
 ## Working rules
 
@@ -20,3 +21,9 @@
 - Never commit secrets, tokens, credentials, personal data, or `.env` files.
 - Do not expose credentials in prompts, logs, fixtures, or screenshots.
 - Confirm before publishing, deploying, changing repository access, or performing destructive actions.
+
+## Frontend design
+
+Read the repository-root [DESIGN.md](DESIGN.md) before frontend work. Follow
+its reference, accessibility, visual-inspection, and Impeccable critique
+requirements. The product's final brand identity has not been decided.
