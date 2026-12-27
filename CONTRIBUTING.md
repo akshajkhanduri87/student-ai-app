@@ -53,22 +53,63 @@ after opening this repository in a supported coding agent. Major UI work must
 be visually inspected in a browser and receive an Impeccable critique before
 it is finalized.
 
-### MCP servers
+### Codex MCP setup
 
-VS Code reads the shared workspace config in `.vscode/mcp.json`. On first use,
-create a 21st.dev API key at
-[21st.dev API keys](https://21st.dev/settings/api-keys) and enter it only in
-VS Code's secure password prompt. Never add keys to the configuration file,
-repository, or chat. This prompt-based setup is for VS Code's editor-managed
-MCP client; Copilot harness sessions do not forward servers that require
-`${input:...}` values.
+1. With a clean checkout, run `git switch main` then
+   `git pull --ff-only origin main` after the toolkit changes have merged.
+   Open the **repository root** in VS Code and run `npm ci` from `web/`.
+2. Install Google Chrome and use Node.js 22.12 or newer on your PATH for the
+   browser server. Review [`.codex/config.toml`](.codex/config.toml), then
+   trust the checkout in Codex and open a new session. From the root,
+   `codex mcp list` should show `chrome_devtools` and `twenty_first`.
+3. Run `npm run dev` from `web/`. In Codex, ask Chrome DevTools to open
+   `http://localhost:3000`, inspect the page, and emulate a 390 × 844
+   phone viewport.
+   The pinned server launches headless Chrome with a temporary profile.
+   Usage statistics and external CrUX lookups are disabled, and local
+   file navigation is blocked. Use this browser for project testing only.
+4. Check `/skills` in a new Codex session for `impeccable`,
+   `vercel-react-best-practices`, `vercel-composition-patterns`,
+   `vercel-react-view-transitions`, and `web-design-guidelines`. The
+   Impeccable entry points to the pinned project copy under
+   `.github/skills/impeccable/`. Run its launcher with `--version` to verify
+   it can execute. Use `scripts/impeccable.cmd` on Windows or
+   `scripts/impeccable` on macOS/Linux, relative to that pinned skill.
 
-Chrome DevTools MCP requires Google Chrome and Node.js/npm. Its config uses
-`--slim` to expose only navigation, JavaScript evaluation, and screenshots.
-It also uses `--isolated`, which creates a temporary browser profile, and
-disables usage statistics, CrUX lookups, and update checks. Review and trust
-the server startup prompt in VS Code before using it. Do not use the isolated
-browser for accounts or data that you need persisted.
+For 21st.dev, each founder creates their own key in
+[21st.dev settings](https://21st.dev/settings/api-keys). Set
+`TWENTY_FIRST_API_KEY` in the process that launches Codex. Never put the
+key in a config file, commit, command argument, or chat.
+
+On Windows PowerShell, start Codex from the project root after entering
+the key at the masked prompt:
+
+```powershell
+$toolkitMcpSecret = Read-Host '21st.dev API key' -AsSecureString
+$env:TWENTY_FIRST_API_KEY = [System.Net.NetworkCredential]::new('', $toolkitMcpSecret).Password
+try { codex } finally { Remove-Item Env:TWENTY_FIRST_API_KEY; Remove-Variable toolkitMcpSecret }
+```
+
+On macOS/Linux Bash:
+
+```bash
+read -r -s -p '21st.dev API key: ' TWENTY_FIRST_API_KEY
+printf '\n'
+export TWENTY_FIRST_API_KEY
+codex
+unset TWENTY_FIRST_API_KEY
+```
+
+An already-running Codex process won't inherit a new shell variable.
+With the key set, test by asking for a read-only component search. Do not
+use hosted generation or paid services without team approval.
+
+If using VS Code's own MCP client, start the servers from its workspace
+`.vscode/mcp.json` and enter the key only in its secure password prompt.
+That VS Code configuration uses a smaller Chrome tool set. It does not
+set up Codex's MCP client.
+
+### On-demand component resources
 
 React Bits and Motion Primitives components are added only when needed. For
 React Bits, choose a component's TypeScript flavor in its official Code tab and

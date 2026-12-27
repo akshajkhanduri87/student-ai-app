@@ -19,7 +19,7 @@ All three founders are full development collaborators. Each founder works from t
 - Tailwind CSS and ESLint
 - Motion and Lucide React
 - Impeccable and selected Vercel frontend skills
-- Workspace MCP configuration for 21st.dev and Chrome DevTools
+- Project MCP configuration for Codex and VS Code
 - PostgreSQL on Neon (future)
 - Clerk authentication (future)
 - AI API integrations (future)
@@ -61,15 +61,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for teammate setup and MCP notes, and
 
 ### MCP setup
 
-The workspace includes `.vscode/mcp.json`. VS Code prompts securely for a
-21st.dev API key when that server first starts. Create a key at
-[21st.dev API keys](https://21st.dev/settings/api-keys); do not put it in a
-file or commit it. This prompt-based configuration is for VS Code's
-editor-managed MCP client; Copilot harness sessions do not forward servers
-that require `${input:...}` values. Chrome DevTools MCP exposes the basic
-navigation, JavaScript-evaluation, and screenshot tools. It launches Chrome
-with a temporary isolated profile and disables usage statistics, CrUX lookups,
-and update checks. Install Google Chrome if it is not already available.
+Codex reads [`.codex/config.toml`](.codex/config.toml) in a trusted checkout.
+Its pinned Chrome DevTools server runs with a temporary isolated profile and
+exposes tools for local inspection, responsiveness, interactions, screenshots,
+and performance tracing. The 21st.dev server reads each founder's API key
+from `TWENTY_FIRST_API_KEY` in their Codex process environment.
+
+VS Code's editor-managed MCP client has a separate configuration in
+[`.vscode/mcp.json`](.vscode/mcp.json), which uses its secure key prompt.
+See [CONTRIBUTING.md](CONTRIBUTING.md#codex-mcp-setup) for setup and verification.
 
 ## Collaboration quick start
 

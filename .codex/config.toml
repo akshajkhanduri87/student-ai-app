@@ -1,0 +1,26 @@
+# Project-scoped tools. Each founder supplies their own 21st.dev key.
+[mcp_servers.twenty_first]
+url = "https://21st.dev/api/mcp"
+env_http_headers = { "x-api-key" = "TWENTY_FIRST_API_KEY" }
+startup_timeout_sec = 15
+
+[mcp_servers.chrome_devtools]
+command = "npx"
+args = [
+    "-y",
+    "chrome-devtools-mcp@1.14.0",
+    "--isolated",
+    "--headless",
+    "--no-usage-statistics",
+    "--no-performance-crux",
+    "--no-file-navigations",
+    "--redact-network-headers",
+]
+startup_timeout_sec = 60
+enabled_tools = [
+    "list_pages", "new_page", "select_page", "close_page", "navigate_page",
+    "resize_page", "emulate", "take_snapshot", "take_screenshot",
+    "evaluate_script", "click", "fill", "fill_form", "press_key", "wait_for",
+    "list_console_messages", "list_network_requests",
+    "performance_start_trace", "performance_stop_trace", "performance_analyze_insight",
+]

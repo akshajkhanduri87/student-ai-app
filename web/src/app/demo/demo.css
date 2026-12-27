@@ -1,0 +1,326 @@
+.demo-planner-main {
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 5vw, 48px);
+}
+
+.demo-planner-new-link,
+.demo-planner-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.demo-planner-new-link {
+  min-height: 42px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 630;
+  text-underline-offset: 3px;
+}
+
+.demo-planner-new-link:hover {
+  text-decoration: underline;
+}
+
+.demo-planner-main {
+  padding-block: clamp(23px, 5vw, 52px) 48px;
+}
+
+.demo-planner-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: clamp(15px, 3vw, 28px);
+}
+
+.demo-planner-intro h1 {
+  font-size: clamp(29px, 5.5vw, 46px);
+  font-weight: 660;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.demo-planner-intro p {
+  max-width: 54ch;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.demo-planner-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: clamp(24px, 4vw, 38px);
+  border-block: 1px solid var(--line);
+}
+
+.demo-planner-summary > div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 10px clamp(8px, 2vw, 21px) 12px;
+}
+
+.demo-planner-summary > div:first-child {
+  padding-left: 0;
+}
+
+.demo-planner-summary > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.demo-planner-summary dt {
+  min-height: 2.7em;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.demo-planner-summary dd {
+  font-size: clamp(22px, 5vw, 29px);
+  font-weight: 650;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-planner-summary [data-overdue],
+.demo-planner-assignment-meta [data-overdue] {
+  color: var(--overdue-fg);
+}
+
+.demo-planner-columns {
+  display: grid;
+  align-items: start;
+  gap: clamp(26px, 5vw, 48px);
+}
+
+.demo-planner-list-section {
+  min-width: 0;
+}
+
+.demo-planner-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+
+.demo-planner-section-header h2,
+.demo-planner-form-panel h2 {
+  font-size: 18px;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+}
+
+.demo-planner-section-header h2:focus-visible,
+.demo-planner-assignment input:focus-visible,
+.demo-planner-form-panel input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.demo-planner-section-header h2 span {
+  margin-left: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.demo-planner-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.demo-planner-filters button,
+.demo-planner-notice button {
+  min-height: 36px;
+  border-radius: 5px;
+  padding-inline: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.demo-planner-filters button:hover,
+.demo-planner-filters button[aria-pressed="true"],
+.demo-planner-notice button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.demo-planner-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.demo-planner-notice span:not(:empty) {
+  padding-block: 5px;
+}
+
+.demo-planner-notice button {
+  color: var(--accent);
+}
+
+.demo-planner-assignment-list {
+  border-top: 1px solid var(--line);
+}
+
+.demo-planner-assignment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.demo-planner-assignment-label {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 5px 9px 2px;
+  cursor: pointer;
+}
+
+.demo-planner-assignment input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.demo-planner-assignment-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.demo-planner-assignment-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.demo-planner-assignment-title[data-done] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.demo-planner-assignment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.demo-planner-remove {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+.demo-planner-remove:hover {
+  background: var(--rail);
+  color: var(--overdue-fg);
+}
+
+.demo-planner-empty,
+.demo-planner-warning {
+  padding-block: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.demo-planner-warning {
+  color: var(--overdue-fg);
+}
+
+.demo-planner-form-panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  padding: clamp(14px, 2.5vw, 22px);
+}
+
+.demo-planner-form-panel form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.demo-planner-form-panel label {
+  display: block;
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.demo-planner-form-panel label span {
+  color: var(--muted);
+  font-weight: 450;
+}
+
+.demo-planner-form-panel input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin-top: 4px;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--muted), var(--line) 45%);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 16px;
+  font-weight: 450;
+  scroll-margin-top: 16px;
+}
+
+.demo-planner-form-panel input::placeholder {
+  color: var(--muted);
+}
+
+.demo-planner-add {
+  min-height: 44px;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 680;
+}
+
+.demo-planner-add:hover {
+  border-color: var(--accent);
+}
+
+@media (min-width: 38rem) {
+  .demo-planner-summary dt {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 51rem) {
+  .demo-planner-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 20rem);
+  }
+}
